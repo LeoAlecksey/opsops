@@ -14,7 +14,7 @@
   ],
   "category": "CI/CD",
   "level": "middle",
-  "price": "1500 ₽",
+  "price": null,
   "workload": "4–5 часов в неделю",
   "audience": "DevOps/SRE-инженеры и бэкенд-разработчики, которые уже настраивали GitLab CI, поддерживают пайплайны в проде и устали гуглить одни и те же ошибки раннера и Docker-in-CI.",
   "requirements": [
