@@ -14,6 +14,8 @@ export const SITE = {
   opsdeckRepo: 'https://github.com/LeoAlecksey/opsdeck',
   opsopsAiRepo: 'https://github.com/LeoAlecksey/OpsOpsAi',
   opsdeckSite: 'https://leoalecksey.github.io/opsdeck/',
+  opsdeckWiki: 'https://leoalecksey.github.io/opsdeck/wiki/index.html',
+  opsopsAiSite: 'https://leoalecksey.github.io/OpsOpsAi/',
   /** Дата, на которую сверены цены и программы с Stepik */
   dataCheckedAt: '2026-12-09',
 } as const;
