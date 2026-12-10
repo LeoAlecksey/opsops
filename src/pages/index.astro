@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import Terminal from '../components/Terminal.astro';
 import CourseCard from '../components/CourseCard.astro';
 import TelegramBlock from '../components/TelegramBlock.astro';
 import Faq from '../components/Faq.astro';
@@ -49,12 +48,12 @@ const faq = [
 const opsdeckHighlights = ['Терминал с блоками команд и AI-панелью', 'Kubernetes, базы данных, SSH и мониторинг хостов', 'Локальная модель через llama.cpp — работает офлайн', 'Linux, Windows и macOS, лицензия MIT'];
 
 const ld = [
-  { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.fullName, url: new URL(url('/'), Astro.site).href, sameAs: [SITE.telegram, SITE.opsdeckRepo] },
+  { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url: new URL(url('/'), Astro.site).href, sameAs: [SITE.telegram, SITE.opsdeckRepo, SITE.opsopsAiRepo] },
   { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.fullName, url: new URL(url('/'), Astro.site).href, inLanguage: 'ru' },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];
 ---
-<Base title="OpsOps Expertise — практические курсы по Linux, DevOps и эксплуатации инфраструктуры" description={SITE.description} jsonLd={ld}
+<Base title="OpsOps Expertise — инструменты для DevOps, локальный ИИ и IT-курсы" description={SITE.description} jsonLd={ld}
   keywords={['курсы системного администрирования', 'обучение devops', 'курсы linux', 'курс proxmox', 'курс ansible', 'курс gitlab ci', 'курс k3s']}>
 
   <!-- HERO -->
@@ -63,20 +62,45 @@ const ld = [
     <div class="glow" aria-hidden="true"></div>
     <div class="container hero-grid">
       <div class="hero-text">
-        <span class="eyebrow">SysOps · DevOps · OpsOps Expertise</span>
-        <h1 class="h1">Практические курсы по эксплуатации <span class="hl">IT-инфраструктуры</span></h1>
-        <p class="lead">От первых команд до инженерной экспертизы: Linux и сеть, виртуализация, автоматизация, CI/CD, Kubernetes и ИИ в эксплуатации. Курсы собраны из реальных инцидентов и рабочих задач и проходятся на Stepik.</p>
+        <span class="eyebrow">OpsOps Expertise / продукты и обучение</span>
+        <h1 class="h1">Инструменты для тех, кто строит и эксплуатирует IT</h1>
+        <p class="lead">Создаём приложения для инженерной работы и делимся опытом в практических курсах. Наш флагман — OpsDeck: рабочее место DevOps-инженера в одном окне.</p>
         <div class="hero-cta">
-          <a class="btn btn--primary" href={url('/courses/')}>Смотреть курсы <Icon name="arrow" /></a>
-          <a class="btn" href={url('/paths/')}>Подобрать маршрут</a>
+          <a class="btn btn--primary" href={url('/opsdeck/')}>Познакомиться с OpsDeck <Icon name="arrow" /></a>
+          <a class="btn" href="#products">Все направления</a>
         </div>
-        <dl class="stats">
-          <div><dt>Курсов на Stepik</dt><dd>{open.length}</dd></div>
-          <div><dt>Уроков в программах</dt><dd>{totalLessons}</dd></div>
-          <div><dt>Практических занятий</dt><dd>{totalPractice}</dd></div>
-        </dl>
+        <p class="hero-note">OpsDeck · OpsOpsAi · курсы по IT</p>
       </div>
-      <div class="hero-visual"><Terminal /></div>
+      <figure class="hero-visual"><img src={url('/images/opsdeck/terminal.webp')} alt="Интерфейс OpsDeck: терминал и рабочие инструменты DevOps-инженера" width="1440" height="900" fetchpriority="high" /></figure>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="products">
+    <div class="container">
+      <div class="section-head"><h2 class="h2">Продукты и обучение OpsOps</h2><p class="lead">Инструменты для ежедневных задач и курсы, которые помогают разобраться в технологиях глубже.</p></div>
+      <div class="brand-grid">
+        <a class="card card--hover brand-product brand-product--flagship" href={url('/opsdeck/')}>
+          <span class="product-kind">Флагманский продукт</span>
+          <img src={url('/images/opsdeck/icon.png')} alt="" width="54" height="54" />
+          <h3>OpsDeck</h3>
+          <p>Терминал, Kubernetes, SSH, базы данных, алерты и AI в одном приложении для Linux, Windows и macOS.</p>
+          <span class="product-link">О продукте <Icon name="arrow" size={17} /></span>
+        </a>
+        <a class="card card--hover brand-product" href={url('/opsopsai/')}>
+          <span class="product-kind">Локальный ИИ</span>
+          <span class="product-symbol" aria-hidden="true">AI</span>
+          <h3>OpsOpsAi</h3>
+          <p>Приложение для работы с локальными моделями на своём компьютере. Начните без Python и Docker.</p>
+          <span class="product-link">О продукте <Icon name="arrow" size={17} /></span>
+        </a>
+        <a class="card card--hover brand-product" href={url('/courses/')}>
+          <span class="product-kind">Практика и знания</span>
+          <span class="product-symbol" aria-hidden="true">{open.length}</span>
+          <h3>IT-курсы</h3>
+          <p>Linux, DevOps, автоматизация, Kubernetes и ИИ. Программы построены вокруг рабочих задач и инцидентов.</p>
+          <span class="product-link">В каталог курсов <Icon name="arrow" size={17} /></span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -222,7 +246,7 @@ const ld = [
       <div class="od-text reveal">
         <span class="eyebrow">Open-source продукт</span>
         <h2 class="h2">OpsDeck — рабочее место DevOps-инженера в одном окне</h2>
-        <p class="lead">Отдельный проект автора: терминал с AI-панелью, Kubernetes, базы данных, SSH, алерты, заметки и KeePass в нативном приложении.</p>
+        <p class="lead">Флагман OpsOps Expertise: терминал с AI-панелью, Kubernetes, базы данных, SSH, алерты, заметки и KeePass в нативном приложении.</p>
         <ul class="checklist">{opsdeckHighlights.map((h) => <li>{h}</li>)}</ul>
         <div class="hero-cta">
           <a class="btn btn--primary" href={url('/opsdeck/')}>Подробнее об OpsDeck <Icon name="arrow" /></a>
@@ -262,6 +286,19 @@ const ld = [
   .glow { position: absolute; width: 900px; height: 600px; right: -200px; top: -200px; background: radial-gradient(closest-side, rgb(45 212 191 / 0.1), transparent); pointer-events: none; }
   .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.08fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
   .hero-text { display: grid; gap: 22px; }
+  .hero-visual { margin: 0; border: 1px solid var(--line-2); border-radius: 18px; overflow: hidden; box-shadow: 0 36px 90px -45px #000; transform: perspective(1200px) rotateY(-4deg); }
+  .hero-visual img { display: block; width: 100%; height: auto; }
+  .hero-note { color: var(--text-2); font-size: 14px; font-family: var(--mono); }
+  .brand-grid { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 18px; }
+  .brand-product { min-height: 340px; padding: clamp(24px, 3vw, 36px); display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .brand-product--flagship { background: linear-gradient(150deg, rgb(45 212 191 / .13), transparent 65%), var(--surface); border-color: rgb(45 212 191 / .38); }
+  .product-kind { color: var(--teal); font-size: 13px; font-weight: 650; }
+  .product-symbol { display: grid; place-items: center; width: 54px; height: 54px; border: 1px solid var(--line-2); border-radius: 12px; color: var(--teal); font-family: var(--mono); font-size: 21px; font-weight: 700; }
+  .brand-product h3 { font-size: clamp(25px, 2.5vw, 34px); letter-spacing: -.035em; }
+  .brand-product p { color: var(--text-2); line-height: 1.6; }
+  .product-link { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; color: var(--teal); font-weight: 650; }
+  @media (max-width: 900px) { .brand-grid { grid-template-columns: 1fr 1fr; } .brand-product--flagship { grid-column: 1 / -1; } }
+  @media (max-width: 600px) { .brand-grid { grid-template-columns: 1fr; } .brand-product--flagship { grid-column: auto; } .brand-product { min-height: 290px; } .hero-visual { transform: none; } }
   .hl { color: var(--teal); }
   .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
   .stats { display: flex; flex-wrap: wrap; gap: 0; margin: 14px 0 0; border: 1px solid var(--line); border-radius: 12px; background: rgb(17 24 33 / 0.6); width: fit-content; max-width: 100%; }

@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../data/site';
+import { url } from '../lib/url';
+---
+<Base title="OpsOpsAi — локальный ИИ на вашем компьютере | OpsOps Expertise" description="OpsOpsAi — приложение для работы с локальным ИИ на Windows, macOS и Linux. Репозиторий проекта и пошаговый курс по установке и настройке.">
+  <section class="section ai-hero">
+    <div class="container ai-layout">
+      <div class="ai-copy">
+        <nav class="crumbs" aria-label="Хлебные крошки"><a href={url('/')}>Главная</a><span>/</span><span>OpsOpsAi</span></nav>
+        <p class="eyebrow">Продукт OpsOps Expertise</p>
+        <h1 class="h1">Локальный ИИ на вашем компьютере</h1>
+        <p class="lead">OpsOpsAi помогает установить модель и начать общаться с ней на Windows, macOS или Linux. Данные и вычисления остаются на вашем устройстве.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href={SITE.opsopsAiRepo} target="_blank" rel="noopener"><Icon name="github" /> Репозиторий OpsOpsAi</a>
+          <a class="btn" href={url('/courses/')}>Смотреть IT-курсы <Icon name="arrow" /></a>
+        </div>
+      </div>
+      <div class="ai-panel" aria-label="Возможности OpsOpsAi">
+        <span class="ai-mark">OpsOps<span>Ai</span></span>
+        <p>Локальная модель.<br />Ваш компьютер.<br />Ваши задачи.</p>
+        <div class="platforms"><span>Windows</span><span>macOS</span><span>Linux</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="section section--alt">
+    <div class="container next-grid">
+      <div><h2 class="h2">Начните с приложения</h2><p class="lead">Откройте репозиторий, чтобы посмотреть исходный код, инструкции и доступные версии.</p><a class="btn" href={SITE.opsopsAiRepo} target="_blank" rel="noopener">Открыть GitHub <Icon name="external" /></a></div>
+      <div><h2 class="h2">Освойте технологии по шагам</h2><p class="lead">В каталоге — практические IT-курсы, включая темы локального ИИ и эксплуатации инфраструктуры.</p><a class="btn" href={url('/courses/')}>Посмотреть каталог <Icon name="arrow" /></a></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .ai-hero { padding-block: clamp(70px, 10vw, 130px); }
+  .ai-layout { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(32px, 7vw, 100px); align-items: center; }
+  .ai-copy { display: grid; gap: 24px; }
+  .crumbs { display: flex; gap: 10px; color: var(--muted); font-size: 14px; }
+  .crumbs a:hover { color: var(--teal); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .ai-panel { min-height: 420px; padding: clamp(28px, 4vw, 54px); border: 1px solid rgb(45 212 191 / .32); border-radius: 20px; background: radial-gradient(circle at 75% 25%, rgb(45 212 191 / .2), transparent 45%), var(--surface); display: flex; flex-direction: column; justify-content: space-between; }
+  .ai-mark { font-size: clamp(36px, 5vw, 68px); font-weight: 800; letter-spacing: -.07em; }
+  .ai-mark span { color: var(--teal); }
+  .ai-panel p { font-size: clamp(22px, 2.6vw, 32px); line-height: 1.25; font-weight: 600; }
+  .platforms { display: flex; flex-wrap: wrap; gap: 8px; }
+  .platforms span { border: 1px solid var(--line-2); border-radius: 30px; padding: 7px 12px; color: var(--text-2); font-size: 13px; }
+  .next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+  .next-grid > div { display: grid; justify-items: start; gap: 20px; align-content: start; }
+  @media(max-width: 800px) { .ai-layout, .next-grid { grid-template-columns: 1fr; } .ai-panel { min-height: 320px; } }
+</style>
