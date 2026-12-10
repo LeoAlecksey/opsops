@@ -19,12 +19,16 @@ const { title, description, image = '/og/default.png', keywords, type = 'website
 
 const fullTitle = title.includes('OpsOps') ? title : `${title} — OpsOps Expertise`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const isEnglish = Astro.url.pathname.startsWith(url('/en/'));
+const localizedPath = Astro.url.pathname.replace(new RegExp(`^${import.meta.env.BASE_URL.replace(/\/$/, '')}`), '') || '/';
+const otherPath = isEnglish ? localizedPath.replace(/^\/en(?=\/)/, '') : `/en${localizedPath === '/' ? '/' : localizedPath}`;
+const alternate = new URL(url(otherPath), Astro.site).href;
 const ogImage = new URL(url(image), Astro.site).href;
 const metrikaId = import.meta.env.PUBLIC_YANDEX_METRIKA_ID as string | undefined;
 const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 <!doctype html>
-<html lang="ru">
+<html lang={isEnglish ? 'en' : 'ru'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -32,13 +36,16 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta name="description" content={description} />
     {keywords && keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
     <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="alternate" hreflang="ru" href={isEnglish ? alternate : canonical} />}
+    {!noindex && <link rel="alternate" hreflang="en" href={isEnglish ? canonical : alternate} />}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={isEnglish ? alternate : canonical} />}
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#0a0e13" />
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
     <link rel="sitemap" href={url('/sitemap.xml')} />
 
     <meta property="og:type" content={type} />
-    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:locale" content={isEnglish ? 'en_US' : SITE.locale} />
     <meta property="og:site_name" content={SITE.fullName} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -52,7 +59,7 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
-    <a class="skip-link" href="#main">К содержимому</a>
+    <a class="skip-link" href="#main">{isEnglish ? 'Skip to content' : 'К содержимому'}</a>
     <Header />
     <main id="main">
       <slot />

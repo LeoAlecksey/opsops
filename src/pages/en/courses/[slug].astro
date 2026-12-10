@@ -1,0 +1,14 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { courses, stepikUrl } from '../../../data/courses';
+import { courseEn } from '../../../data/course-en';
+import { url } from '../../../lib/url';
+export function getStaticPaths() { return courses.map(c => ({ params: { slug: c.slug }, props: { course: c } })); }
+const { course: c } = Astro.props;
+const en = courseEn[c.slug] ?? { title: c.title, summary: c.summary };
+const stepik = stepikUrl(c);
+---
+<Base title={`${en.title} — OpsOps Expertise`} description={`${en.summary} Course instruction is currently in Russian on Stepik.`}>
+<section class="section"><div class="container content"><a class="back" href={url('/en/courses/')}>All courses</a><p class="eyebrow">Practical IT course</p><h1 class="h1">{en.title}</h1><p class="lead">{en.summary}</p><p class="notice">This course is currently taught in Russian on Stepik. The course page and lessons have not been translated into English.</p><div class="actions">{stepik ? <a class="btn btn--primary" href={stepik} target="_blank" rel="noopener">View course on Stepik</a> : <a class="btn btn--primary" href={url('/en/community/')}>Follow course updates</a>}<a class="btn" href={url(`/courses/${c.slug}/`)} lang="ru">Full details in Russian</a></div></div></section>
+</Base>
+<style>.content{max-width:850px;display:grid;gap:22px;padding-block:clamp(30px,5vw,80px)}.back{color:var(--teal)}.notice{padding:18px 22px;background:var(--surface);border:1px solid var(--line-2);border-radius:12px}.actions{display:flex;gap:12px;flex-wrap:wrap}</style>

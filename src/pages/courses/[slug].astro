@@ -7,7 +7,6 @@ import Icon from '../../components/Icon.astro';
 import AuthorBlock from '../../components/AuthorBlock.astro';
 import PromoBadge from '../../components/PromoBadge.astro';
 import { courses, stepikUrl, lessonCount, practiceLessons, contentLessons, lessonKind } from '../../data/courses';
-import { paths } from '../../data/paths';
 import { LEVEL_LABEL, STATUS_LABEL, type Course } from '../../data/types';
 import { SITE } from '../../data/site';
 import { url, plural, formatDateRu } from '../../lib/url';
@@ -19,8 +18,7 @@ const { course: c } = Astro.props as { course: Course };
 const stepik = stepikUrl(c);
 const n = lessonCount(c);
 const practice = practiceLessons(c);
-const inPaths = paths.filter((p) => p.steps.some((s) => s.course === c.slug));
-const related = courses.filter((x) => x.slug !== c.slug && inPaths.some((p) => p.steps.some((s) => s.course === x.slug))).slice(0, 3);
+const related = courses.filter((x) => x.slug !== c.slug && x.category === c.category).slice(0, 3);
 const pageUrl = new URL(url(`/courses/${c.slug}/`), Astro.site).href;
 
 const ld: Record<string, unknown>[] = [
@@ -198,12 +196,6 @@ const ld: Record<string, unknown>[] = [
         ) : (
           <a class="btn btn--primary btn--block" href={SITE.telegram} target="_blank" rel="noopener" data-track="telegram" data-track-course={c.slug} data-track-place="aside"><Icon name="telegram" /> Telegram-канал</a>
         )}
-        {inPaths.length > 0 && (
-          <div class="as-paths">
-            <p class="mono as-k">входит в маршрут</p>
-            {inPaths.map((p) => <a href={url(`/paths/#${p.slug}`)}><Icon name="route" size={16} /> {p.title}</a>)}
-          </div>
-        )}
       </div>
     </aside>
   </div>
@@ -225,7 +217,7 @@ const ld: Record<string, unknown>[] = [
   {related.length > 0 && (
     <section class="section">
       <div class="container">
-        <div class="section-head"><span class="eyebrow">Дальше по маршруту</span><h2 class="h2">Связанные курсы</h2></div>
+        <div class="section-head"><span class="eyebrow">По этой теме</span><h2 class="h2">Связанные курсы</h2></div>
         <div class="grid grid-3">{related.map((r) => <CourseCard course={r} />)}</div>
       </div>
     </section>
@@ -282,10 +274,6 @@ const ld: Record<string, unknown>[] = [
   .as-title { font-weight: 650; font-size: 17px; }
   .as-price { font-family: var(--mono); font-size: 30px; font-weight: 600; }
   .small { font-size: 14px; }
-  .as-paths { display: grid; gap: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
-  .as-k { font-size: 11.5px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
-  .as-paths a { display: flex; align-items: center; gap: 8px; font-size: 14.5px; color: var(--text-2); }
-  .as-paths a:hover { color: var(--teal); }
   @media (max-width: 960px) { .c-body { grid-template-columns: 1fr; } .c-aside { order: -1; display: none; } }
 
   .fc { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }

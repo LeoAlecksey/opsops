@@ -16,7 +16,7 @@ const initial = AUTHOR.name.charAt(0);
           ? <img class="avatar" src={url(AUTHOR.photo)} alt={AUTHOR.name} width="120" height="120" loading="lazy" />
           : <span class="avatar mono" aria-hidden="true">{initial}<i></i></span>}
         <div>
-          <span class="eyebrow">Автор курсов</span>
+          <span class="eyebrow">Автор проектов и курсов</span>
           <h2 class="h2 a-name">{AUTHOR.name}</h2>
           <p class="a-role mono">{AUTHOR.role}</p>
         </div>
@@ -36,7 +36,7 @@ const initial = AUTHOR.name.charAt(0);
     </div>
   </div>
 ) : (
-  <a class="author-c card card--hover" href={url('/#author')}>
+  <a class="author-c card card--hover" href={url('/about/')}>
     {AUTHOR.photo
       ? <img class="avatar sm" src={url(AUTHOR.photo)} alt="" width="56" height="56" loading="lazy" />
       : <span class="avatar sm mono" aria-hidden="true">{initial}<i></i></span>}

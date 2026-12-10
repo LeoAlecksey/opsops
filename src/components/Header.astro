@@ -4,39 +4,44 @@ import Icon from './Icon.astro';
 import { url } from '../lib/url';
 import { SITE } from '../data/site';
 
+const isEnglish = Astro.url.pathname.startsWith(url('/en/'));
 const nav = [
   { href: '/opsdeck/', label: 'OpsDeck' },
   { href: '/opsopsai/', label: 'OpsOpsAi' },
   { href: '/courses/', label: 'Курсы' },
-  { href: '/paths/', label: 'Маршруты' },
+  { href: '/about/', label: 'Автор' },
   { href: '/community/', label: 'Сообщество' },
 ];
 const path = Astro.url.pathname;
-const isActive = (href: string) => path.startsWith(url(href));
+const localize = (href: string) => isEnglish ? `/en${href}` : href;
+const isActive = (href: string) => path.startsWith(url(localize(href)));
+const relativePath = path.replace(new RegExp(`^${import.meta.env.BASE_URL.replace(/\/$/, '')}`), '') || '/';
+const languageHref = relativePath === '/404/' || relativePath === '/404.html' ? '/en/' : isEnglish ? relativePath.replace(/^\/en(?=\/)/, '') : `/en${relativePath === '/' ? '/' : relativePath}`;
 ---
 <header class="site-header">
   <div class="container bar">
-    <a href={url('/')} class="brand" aria-label="OpsOps Expertise — на главную"><Logo /></a>
+    <a href={url(isEnglish ? '/en/' : '/')} class="brand" aria-label={isEnglish ? 'OpsOps Expertise home' : 'OpsOps Expertise — на главную'}><Logo /></a>
     <nav class="nav" aria-label="Основная навигация">
       <ul>
         {nav.map((n) => (
-          <li><a href={url(n.href)} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a></li>
+          <li><a href={url(localize(n.href))} aria-current={isActive(n.href) ? 'page' : undefined}>{isEnglish ? ({'Курсы':'Courses','Автор':'About','Сообщество':'Community'}[n.label] ?? n.label) : n.label}</a></li>
         ))}
       </ul>
     </nav>
     <div class="actions">
+      <a class="language" href={url(languageHref)} lang={isEnglish ? 'ru' : 'en'} hreflang={isEnglish ? 'ru' : 'en'} aria-label={isEnglish ? 'Русская версия' : 'English version'}>{isEnglish ? 'RU' : 'EN'}</a>
       <a class="btn btn--sm btn--ghost tg" href={SITE.telegram} target="_blank" rel="noopener" data-track="telegram" data-track-place="header">
         <Icon name="telegram" size={16} /><span>Telegram</span>
       </a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Меню">
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label={isEnglish ? 'Menu' : 'Меню'}>
         <span></span><span></span>
       </button>
     </div>
   </div>
   <div class="mobile-nav" id="mobile-nav" hidden>
     <ul class="container">
-      {nav.map((n) => <li><a href={url(n.href)}>{n.label}</a></li>)}
-      <li><a href={SITE.telegram} target="_blank" rel="noopener" data-track="telegram" data-track-place="mobile-menu">Telegram-канал <Icon name="external" size={15} /></a></li>
+      {nav.map((n) => <li><a href={url(localize(n.href))}>{isEnglish ? ({'Курсы':'Courses','Автор':'About','Сообщество':'Community'}[n.label] ?? n.label) : n.label}</a></li>)}
+      <li><a href={SITE.telegram} target="_blank" rel="noopener" data-track="telegram" data-track-place="mobile-menu">{isEnglish ? 'Telegram channel' : 'Telegram-канал'} <Icon name="external" size={15} /></a></li>
     </ul>
   </div>
 </header>
@@ -66,6 +71,7 @@ const isActive = (href: string) => path.startsWith(url(href));
   .nav a:hover { color: var(--text); background: rgb(148 178 208 / 0.06); }
   .nav a[aria-current='page'] { color: var(--text); background: rgb(148 178 208 / 0.08); }
   .actions { display: flex; align-items: center; gap: 10px; }
+  .language { color: var(--teal); font-size: 13px; font-weight: 700; padding: 8px; }
   .menu-btn { display: none; width: 42px; height: 42px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--surface); cursor: pointer; position: relative; }
   .menu-btn span { position: absolute; left: 12px; right: 12px; height: 1.8px; background: var(--text); border-radius: 2px; transition: transform 0.2s, top 0.2s; }
   .menu-btn span:first-child { top: 16px; }

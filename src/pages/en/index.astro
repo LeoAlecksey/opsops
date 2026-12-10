@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+import { courses } from '../../data/courses';
+import { courseEn } from '../../data/course-en';
+const featured = courses.filter(c => c.featured).slice(0, 3);
+---
+<Base title="OpsOps Expertise — DevOps tools, local AI, and practical IT courses" description="Explore OpsDeck, the open source DevOps workspace, OpsOpsAi for local AI, and practical IT courses from OpsOps Expertise.">
+  <section class="section hero"><div class="container hero-grid"><div><p class="eyebrow">Products and learning</p><h1 class="h1">Tools and knowledge for infrastructure work</h1><p class="lead">We build software for engineers and share what we learn through practical courses. OpsDeck is our flagship: a DevOps workspace in one window.</p><div class="actions"><a class="btn btn--primary" href={url('/en/opsdeck/')}>Explore OpsDeck</a><a class="btn" href="#products">See all areas</a></div></div><img src={url('/images/opsdeck/terminal.webp')} alt="OpsDeck terminal interface" width="1440" height="900" /></div></section>
+  <section class="section" id="products"><div class="container"><div class="section-head"><h2 class="h2">Products and courses</h2><p class="lead">Choose a tool for your work or a course to build your skills.</p></div><div class="grid grid-3"><a class="card card--pad item" href={url('/en/opsdeck/')}><h3 class="h3">OpsDeck</h3><p>Terminal, Kubernetes, SSH, databases, alerts, and AI in one desktop app.</p><strong>Explore the flagship product</strong></a><a class="card card--pad item" href={url('/en/opsopsai/')}><h3 class="h3">OpsOpsAi</h3><p>Run and use local AI models on your own Windows, macOS, or Linux computer.</p><strong>Explore local AI</strong></a><a class="card card--pad item" href={url('/en/courses/')}><h3 class="h3">IT courses</h3><p>Practical training in Linux, DevOps, automation, Kubernetes, and AI.</p><strong>Browse courses</strong></a></div></div></section>
+  <section class="section section--alt"><div class="container"><div class="section-head"><h2 class="h2">Featured courses</h2><p class="lead">Course descriptions are available in English. Classes are currently taught in Russian on Stepik.</p></div><div class="grid grid-3">{featured.map(c => <a class="card card--pad item" href={url(`/en/courses/${c.slug}/`)}><h3 class="h3">{courseEn[c.slug]?.title ?? c.title}</h3><p>{courseEn[c.slug]?.summary ?? c.summary}</p><strong>View course details</strong></a>)}</div><a class="btn more" href={url('/en/courses/')}>All courses</a></div></section>
+</Base>
+<style>
+.hero { padding-block: clamp(64px, 9vw, 120px); }.hero-grid { display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center }.hero-grid>div {display:grid;gap:24px}.hero-grid img {width:100%;height:auto;border:1px solid var(--line-2);border-radius:16px}.actions {display:flex;gap:12px;flex-wrap:wrap}.item {display:grid;gap:16px;align-content:start;min-height:240px}.item p {color:var(--text-2)}.item strong {color:var(--teal);margin-top:auto}.more {margin-top:24px}@media(max-width:800px){.hero-grid{grid-template-columns:1fr}}
+</style>

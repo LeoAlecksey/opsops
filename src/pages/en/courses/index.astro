@@ -1,0 +1,10 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { courses } from '../../../data/courses';
+import { courseEn } from '../../../data/course-en';
+import { url } from '../../../lib/url';
+---
+<Base title="IT courses — OpsOps Expertise" description="Practical courses in Linux, DevOps, automation, Kubernetes, and local AI. English descriptions; instruction currently in Russian on Stepik.">
+<section class="section"><div class="container"><div class="section-head"><h1 class="h1">Practical IT courses</h1><p class="lead">Explore the topics and choose a course for your level. Courses are currently taught in Russian on Stepik.</p></div><div class="grid grid-3">{courses.map(c => <a class="card card--pad course" href={url(`/en/courses/${c.slug}/`)}><span class="status">{c.status === 'open' ? 'Open for enrollment' : c.status === 'soon' ? 'Coming soon' : 'Private'}</span><h2 class="h3">{courseEn[c.slug]?.title ?? c.title}</h2><p>{courseEn[c.slug]?.summary ?? c.summary}</p><span class="more">View course</span></a>)}</div></div></section>
+</Base>
+<style>.course{display:grid;gap:12px;align-content:start;min-height:250px}.course p{color:var(--text-2)}.status,.more{color:var(--teal);font-size:14px}.more{margin-top:auto;font-weight:650}</style>

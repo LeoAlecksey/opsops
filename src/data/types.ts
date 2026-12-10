@@ -55,21 +55,6 @@ export interface Course {
   faq: FaqItem[];
 }
 
-export interface LearningPath {
-  slug: string;
-  title: string;
-  /** Для кого маршрут */
-  forWhom: string;
-  startLevel: string;
-  prerequisites: string[];
-  /** slug курсов в рекомендуемом порядке */
-  steps: { course: string; why: string }[];
-  skills: string[];
-  next: string;
-  /** Честная пометка о полноте маршрута */
-  note?: string;
-}
-
 export const LEVEL_LABEL: Record<CourseLevel, string> = {
   start: 'С нуля',
   middle: 'Средний',

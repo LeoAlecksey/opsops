@@ -1,6 +1,6 @@
-# OpsOps Expertise — сайт курсов
+# OpsOps Expertise — продукты и курсы
 
-Сайт образовательного бренда **SYSOPS · DEVOPS · OPSOPS EXPERTISE**: каталог курсов на Stepik, посадочные страницы курсов, маршруты обучения, страница OpsDeck и сообщество в Telegram.
+Двуязычный сайт бренда **OpsOps Expertise**: OpsDeck, OpsOpsAi, каталог практических IT-курсов, страница автора и сообщество в Telegram. Русская версия — в корне, английская — в `/en/`. Курсы на Stepik сейчас проходят на русском.
 
 Стек: **Astro 5 + TypeScript**, чистый CSS, без backend. Каждая страница — статический HTML (хорошо для SEO и GitHub Pages). JavaScript только там, где нужен: фильтры каталога, мобильное меню, аналитика кликов.
 
@@ -22,12 +22,11 @@ npm run check      # проверка типов
 src/
   data/
     courses/*.json   ← один файл = один курс
-    paths.ts         ← маршруты обучения
     site.ts          ← название, ссылки, дата сверки цен
     types.ts         ← схема данных
   components/        ← карточки, обложки, FAQ, шапка, подвал
   layouts/Base.astro ← SEO-метаданные, OG, JSON-LD, аналитика
-  pages/             ← главная, каталог, курс, маршруты, OpsDeck, сообщество, 404, sitemap, robots
+  pages/             ← главная, каталог, курс, продукты, автор, сообщество, английские страницы, 404, sitemap, robots
   styles/global.css  ← дизайн-токены и базовые стили
 public/
   images/opsdeck/    ← скриншоты из репозитория OpsDeck (MIT)
@@ -42,9 +41,8 @@ scripts/og.mjs       ← генерация OG-картинок
    - `status: "open"` — открыт для записи, кнопка ведёт на Stepik;
    - `status: "soon"` — курс готовится или ещё не опубликован на Stepik: страница есть, кнопка ведёт в Telegram. Когда курс опубликован — поменяйте на `"open"`;
    - `status: "private"` — закрытый курс: страница есть, но ссылки-приглашения не публикуются.
-3. Если курс должен войти в маршрут — добавьте его в `src/data/paths.ts`.
-4. Обновите OG-картинки: `npm i -D playwright && npm run og` (один раз понадобится `npx playwright install chromium`).
-5. `npm run build` — страница `/courses/<slug>/` появится сама.
+3. Обновите OG-картинки: `npm i -D playwright && npm run og` (один раз понадобится `npx playwright install chromium`).
+4. `npm run build` — страница `/courses/<slug>/` появится сама.
 
 Цены меняются на Stepik — при обновлении поменяйте `price` в JSON и `dataCheckedAt` в `src/data/site.ts`.
 

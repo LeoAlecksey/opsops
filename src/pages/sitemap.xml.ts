@@ -5,8 +5,9 @@ import { SITE } from '../data/site';
 export const GET: APIRoute = ({ site }) => {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   const pages = [
-    ...['/', '/courses/', '/paths/', '/opsdeck/', '/community/'].map((path) => ({ path, lastmod: SITE.dataCheckedAt })),
+    ...['/', '/courses/', '/opsdeck/', '/opsopsai/', '/about/', '/community/', '/en/', '/en/courses/', '/en/opsdeck/', '/en/opsopsai/', '/en/about/', '/en/community/'].map((path) => ({ path, lastmod: SITE.dataCheckedAt })),
     ...courses.map((course) => ({ path: `/courses/${course.slug}/`, lastmod: course.updatedAt ?? SITE.dataCheckedAt })),
+    ...courses.map((course) => ({ path: `/en/courses/${course.slug}/`, lastmod: course.updatedAt ?? SITE.dataCheckedAt })),
   ];
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
