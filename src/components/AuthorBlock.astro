@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import ExperienceYears from './ExperienceYears.astro';
 import { AUTHOR } from '../data/author';
 import { SITE } from '../data/site';
 import { url } from '../lib/url';
@@ -22,7 +23,7 @@ const initial = AUTHOR.name.charAt(0);
         </div>
       </div>
       <div class="a-body">
-        <p class="lead">{AUTHOR.lead}</p>
+        <p class="lead"><ExperienceYears /> в системном администрировании и автоматизации инфраструктуры. Курсы пишу из задач и инцидентов, которые разбираю в работе сам.</p>
         <ul class="checklist">{AUTHOR.facts.map((f) => <li>{f}</li>)}</ul>
         <div class="a-stack">
           <p class="mono a-k">рабочий стек</p>
@@ -42,7 +43,7 @@ const initial = AUTHOR.name.charAt(0);
       : <span class="avatar sm mono" aria-hidden="true">{initial}<i></i></span>}
     <span class="c-txt">
       <span class="c-name">{AUTHOR.name}{' '}<span class="muted">· {AUTHOR.role}</span></span>
-      <span class="muted c-short">{AUTHOR.short}</span>
+      <span class="muted c-short">DevOps-инженер, <ExperienceYears /> в инфраструктуре. Был руководителем IT-отдела, автор OpsDeck.</span>
     </span>
     <Icon name="arrow" size={16} class="c-go" />
   </a>

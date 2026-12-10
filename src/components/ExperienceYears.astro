@@ -1,0 +1,17 @@
+---
+import { AUTHOR } from '../data/author';
+interface Props { lang?: 'ru' | 'en' }
+const { lang = 'ru' } = Astro.props;
+const years = Math.max(0, new Date().getFullYear() - AUTHOR.experienceStartYear);
+const ruYears = (n: number) => n % 10 === 1 && n % 100 !== 11 ? 'год' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'года' : 'лет';
+---
+<span data-experience-years data-start-year={AUTHOR.experienceStartYear} data-lang={lang}>{years} {lang === 'en' ? (years === 1 ? 'year' : 'years') : ruYears(years)}</span>
+<script>
+  const ruYears = (n: number) => n % 10 === 1 && n % 100 !== 11 ? 'год' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'года' : 'лет';
+  document.querySelectorAll<HTMLElement>('[data-experience-years]').forEach((el) => {
+    const start = Number(el.dataset.startYear);
+    if (!Number.isInteger(start)) return;
+    const years = Math.max(0, new Date().getFullYear() - start);
+    el.textContent = `${years} ${el.dataset.lang === 'en' ? (years === 1 ? 'year' : 'years') : ruYears(years)}`;
+  });
+</script>
