@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import SupportBlock from '../components/SupportBlock.astro';
 import { SITE } from '../data/site';
 import { url } from '../lib/url';
 ---
@@ -31,6 +32,7 @@ import { url } from '../lib/url';
       <div><h2 class="h2">Освойте технологии по шагам</h2><p class="lead">В каталоге — практические IT-курсы, включая темы локального ИИ и эксплуатации инфраструктуры.</p><a class="btn" href={url('/courses/')}>Посмотреть каталог <Icon name="arrow" /></a></div>
     </div>
   </section>
+  <SupportBlock />
 </Base>
 <style>
   .ai-hero { padding-block: clamp(70px, 10vw, 130px); }

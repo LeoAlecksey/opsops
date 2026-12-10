@@ -16,6 +16,7 @@ export const SITE = {
   opsdeckSite: 'https://leoalecksey.github.io/opsdeck/',
   opsdeckWiki: 'https://leoalecksey.github.io/opsdeck/wiki/index.html',
   opsopsAiSite: 'https://leoalecksey.github.io/OpsOpsAi/',
+  supportYooMoney: 'https://yoomoney.ru/to/4100119645604976',
   /** Дата, на которую сверены цены и программы с Stepik */
   dataCheckedAt: '2026-12-09',
 } as const;

@@ -1,0 +1,22 @@
+---
+import { SITE } from '../data/site';
+interface Props { lang?: 'ru' | 'en' }
+const { lang = 'ru' } = Astro.props;
+const english = lang === 'en';
+---
+<section class="section support-section">
+  <div class="container support-card card">
+    <div>
+      <h2 class="h2">{english ? 'Support the projects' : 'Поддержать проекты'}</h2>
+      <p class="lead">{english ? 'If OpsDeck or OpsOpsAi helps you, you can support their development through YooMoney. Payments are credited in rubles.' : 'Если OpsDeck или OpsOpsAi полезны вам, поддержите развитие проектов через ЮMoney.'}</p>
+    </div>
+    <a class="btn btn--primary" href={SITE.supportYooMoney} target="_blank" rel="noopener noreferrer" data-track="support" data-track-place="support-block">{english ? 'Support via YooMoney' : 'Поддержать через ЮMoney'}</a>
+  </div>
+</section>
+<style>
+  .support-section { padding-block: clamp(40px, 6vw, 80px); }
+  .support-card { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: clamp(24px, 4vw, 48px); background: linear-gradient(120deg, rgb(45 212 191 / .09), transparent 65%), var(--surface); }
+  .support-card > div { display: grid; gap: 14px; max-width: 650px; }
+  .support-card .btn { flex: none; }
+  @media (max-width: 750px) { .support-card { flex-direction: column; align-items: flex-start; } }
+</style>

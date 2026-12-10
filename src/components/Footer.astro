@@ -35,6 +35,7 @@ const localize = (href: string) => isEnglish ? `/en${href}` : href;
       <h2 class="col-title">{isEnglish ? 'Links' : 'Ссылки'}</h2>
       <ul>
         <li><a href={SITE.telegram} target="_blank" rel="noopener" data-track="telegram" data-track-place="footer">Telegram {SITE.telegramHandle}</a></li>
+        <li><a href={SITE.supportYooMoney} target="_blank" rel="noopener noreferrer" data-track="support" data-track-place="footer">{isEnglish ? 'Support via YooMoney' : 'Поддержать через ЮMoney'}</a></li>
         <li><a href={SITE.opsdeckSite} target="_blank" rel="noopener">{isEnglish ? 'OpsDeck website' : 'Сайт OpsDeck'}</a></li>
         <li><a href={SITE.opsdeckWiki} target="_blank" rel="noopener">OpsDeck Wiki</a></li>
         <li><a href={SITE.opsopsAiSite} target="_blank" rel="noopener">{isEnglish ? 'OpsOpsAi website' : 'Сайт OpsOpsAi'}</a></li>
