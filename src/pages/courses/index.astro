@@ -3,17 +3,16 @@ import Base from '../../layouts/Base.astro';
 import CourseCard from '../../components/CourseCard.astro';
 import Icon from '../../components/Icon.astro';
 import { courses } from '../../data/courses';
-import { LEVEL_LABEL, STATUS_LABEL } from '../../data/types';
+import { LEVEL_LABEL } from '../../data/types';
 import { url } from '../../lib/url';
 import { SITE } from '../../data/site';
 
 const categories = [...new Set(courses.map((c) => c.category))];
 const levels = Object.entries(LEVEL_LABEL);
-const statuses = Object.entries(STATUS_LABEL).filter(([k]) => courses.some((c) => c.status === k));
 
 const ld = {
   '@context': 'https://schema.org', '@type': 'ItemList',
-  itemListElement: courses.filter((c) => c.status === 'open').map((c, i) => ({
+  itemListElement: courses.map((c, i) => ({
     '@type': 'ListItem', position: i + 1, url: new URL(url(`/courses/${c.slug}/`), Astro.site).href, name: c.title,
   })),
 };
@@ -36,7 +35,7 @@ const ld = {
         <label class="search">
           <Icon name="search" />
           <span class="sr-only">Поиск по курсам</span>
-          <input type="search" id="q" placeholder="Поиск: proxmox, kaniko, jinja2, сеть…" autocomplete="off" />
+          <input type="search" id="q" placeholder="Поиск: Linux, Docker, DevOps, сеть…" autocomplete="off" />
         </label>
         <div class="row">
           <div class="chips" role="group" aria-label="Направление" id="cat">
@@ -48,12 +47,6 @@ const ld = {
               <select id="level">
                 <option value="">Любой уровень</option>
                 {levels.map(([k, v]) => <option value={k}>{v}</option>)}
-              </select>
-            </label>
-            <label><span class="sr-only">Статус</span>
-              <select id="status">
-                <option value="">Любой статус</option>
-                {statuses.map(([k, v]) => <option value={k}>{v}</option>)}
               </select>
             </label>
           </div>
@@ -76,7 +69,6 @@ const ld = {
 <script>
   const q = document.getElementById('q') as HTMLInputElement;
   const level = document.getElementById('level') as HTMLSelectElement;
-  const status = document.getElementById('status') as HTMLSelectElement;
   const chips = [...document.querySelectorAll<HTMLButtonElement>('#cat .chip')];
   const cards = [...document.querySelectorAll<HTMLElement>('#list > .course-card')];
   const count = document.getElementById('count')!;
@@ -94,7 +86,6 @@ const ld = {
     for (const c of cards) {
       const ok = (!category || c.dataset.category === category)
         && (!level.value || c.dataset.level === level.value)
-        && (!status.value || c.dataset.status === status.value)
         && (!term || term.split(/\s+/).every((t) => c.dataset.search!.includes(t)));
       c.hidden = !ok;
       if (ok) shown++;
@@ -111,8 +102,7 @@ const ld = {
   chips.forEach((b) => b.addEventListener('click', () => { category = b.dataset.value || ''; apply(); }));
   q.addEventListener('input', apply);
   level.addEventListener('change', apply);
-  status.addEventListener('change', apply);
-  document.getElementById('reset')?.addEventListener('click', () => { category = ''; q.value = ''; level.value = ''; status.value = ''; apply(); });
+  document.getElementById('reset')?.addEventListener('click', () => { category = ''; q.value = ''; level.value = ''; apply(); });
   apply();
 </script>
 

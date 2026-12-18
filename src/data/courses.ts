@@ -8,6 +8,7 @@ const files = import.meta.glob<{ default: Course }>('./courses/*.json', { eager:
 
 export const courses: Course[] = Object.values(files)
   .map((m) => m.default)
+  .filter((course) => course.status === 'open')
   .sort((a, b) => a.order - b.order);
 
 export const getCourse = (slug: string) => courses.find((c) => c.slug === slug);

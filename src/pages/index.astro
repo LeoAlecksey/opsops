@@ -9,8 +9,6 @@ import { courses } from '../data/courses';
 import { SITE } from '../data/site';
 import { url, plural } from '../lib/url';
 
-const open = courses.filter((c) => c.status === 'open');
-const soon = courses.filter((c) => c.status === 'soon');
 const faq = [
   { q: 'Что такое OpsOps Expertise?', a: 'Это бренд, который объединяет приложения OpsDeck и OpsOpsAi и практические IT-курсы.' },
   { q: 'Где скачать OpsDeck и OpsOpsAi?', a: 'На страницах продуктов есть ссылки на официальные сайты и GitHub. Установщики OpsDeck доступны в разделе Releases.' },
@@ -67,7 +65,7 @@ const ld = [
         </a>
         <a class="card card--hover brand-product" href={url('/courses/')}>
           <span class="product-kind">Практика и знания</span>
-          <span class="product-symbol" aria-hidden="true">{open.length}</span>
+          <span class="product-symbol" aria-hidden="true">{courses.length}</span>
           <h3>IT-курсы</h3>
           <p>Linux, DevOps, автоматизация, Kubernetes и ИИ. Программы построены вокруг рабочих задач и инцидентов.</p>
           <span class="product-link">В каталог курсов <Icon name="arrow" size={17} /></span>
@@ -102,20 +100,13 @@ const ld = [
         <div style="display:grid;gap:14px">
           <span class="eyebrow">Курсы</span>
           <h2 class="h2">Практические IT-курсы</h2>
-          <p class="lead">{open.length} {plural(open.length, ['курс открыт', 'курса открыты', 'курсов открыто'])} для записи на Stepik. Есть программы для начинающих и инженеров с опытом.</p>
+          <p class="lead">{courses.length} {plural(courses.length, ['курс открыт', 'курса открыты', 'курсов открыто'])} для записи на Stepik. Есть программы для начинающих и инженеров с опытом.</p>
         </div>
         <a class="btn" href={url('/courses/')}>Весь каталог <Icon name="arrow" /></a>
       </div>
       <div class="grid grid-3">
         {courses.filter((c) => c.featured).map((c) => <div class="reveal"><CourseCard course={c} /></div>)}
       </div>
-      {soon.map((c) => (
-        <a class="card card--hover soon reveal" href={url(`/courses/${c.slug}/`)}>
-          <span class="tag tag--soon"><span class="dot"></span>Скоро открытие</span>
-          <span class="soon-t">{c.title}</span>
-          <span class="soon-a muted">Анонс — в Telegram <Icon name="arrow" size={15} /></span>
-        </a>
-      ))}
     </div>
   </section>
 
@@ -168,7 +159,4 @@ const ld = [
   @media (max-width: 960px) { .opsdeck { grid-template-columns: 1fr; } }
 
   .faq-wrap { max-width: 860px; }
-  .soon { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; padding: 18px 22px; }
-  .soon-t { font-weight: 620; font-size: 17px; }
-  .soon-a { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 14.5px; }
 </style>
