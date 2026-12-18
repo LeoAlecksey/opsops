@@ -1,4 +1,6 @@
 export const courseEn: Record<string, { title: string; summary: string }> = {
+  'devops-architect': { title: 'DevOps Architect', summary: 'Build a delivery platform for a freight pricing service, roll out changes to one warehouse, and practice restoring the previous release in 15 minutes.' },
+  'service-security': { title: 'Practical Service Security', summary: 'Secure a ticketing service across Linux, networking, TLS, Docker, and databases. Test access controls and plan recovery.' },
   'system-administrator': { title: 'System Administrator: Professional Track', summary: 'A practical path through Linux, networks, virtualization, monitoring, and everyday infrastructure operations.' },
   'start-in-it': { title: 'Start in IT: Support and System Administration', summary: 'Build the foundations of technical support, operating systems, networking, and troubleshooting.' },
   'proxmox-ve': { title: 'Proxmox VE in Production', summary: 'High availability, networking, storage, backups, and diagnosing failures beyond initial setup.' },

@@ -27,7 +27,7 @@ const n = lessonCount(c);
     <PromoBadge course={c} variant="card" />
     <div class="foot">
       <span class="facts mono">
-        {n > 0 ? <span>{c.modules.length} {plural(c.modules.length, ['модуль','модуля','модулей'])} · {n} {plural(n, ['урок','урока','уроков'])}</span> : <span>программа готовится</span>}
+        {c.bundle ? <span>Комплект · {c.bundle.lessons} {plural(c.bundle.lessons, ['урок','урока','уроков'])}</span> : n > 0 ? <span>{c.modules.length} {plural(c.modules.length, ['модуль','модуля','модулей'])} · {n} {plural(n, ['урок','урока','уроков'])}</span> : <span>программа готовится</span>}
       </span>
       <span class="price">{c.price ?? '—'}</span>
     </div>

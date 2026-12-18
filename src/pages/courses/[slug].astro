@@ -44,7 +44,7 @@ const ld: Record<string, unknown>[] = [
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];
 ---
-<Base title={c.seo.title} description={c.seo.description} keywords={c.seo.keywords} image={['openclaw-ollama', 'opsopsai', 'informatics-for-school'].includes(c.slug) ? '/og/default.png' : `/og/${c.slug}.png`} jsonLd={ld}>
+<Base title={c.seo.title} description={c.seo.description} keywords={c.seo.keywords} image={['openclaw-ollama', 'opsopsai', 'informatics-for-school', 'devops-architect', 'service-security'].includes(c.slug) ? '/og/default.png' : `/og/${c.slug}.png`} jsonLd={ld}>
   <section class="c-hero">
     <div class="bg-grid"></div>
     <div class="container c-hero-grid">
@@ -71,7 +71,7 @@ const ld: Record<string, unknown>[] = [
               <Icon name="telegram" /> Следить за анонсом
             </a>
           )}
-          {n > 0 && <a class="btn" href="#program">Программа</a>}
+          {(n > 0 || c.bundle) && <a class="btn" href="#program">Программа</a>}
         </div>
       </div>
       <div class="c-hero-side">
@@ -80,6 +80,7 @@ const ld: Record<string, unknown>[] = [
           {c.price && <div><dt>Цена на Stepik</dt><dd>{c.price}</dd></div>}
           {c.workload && <div><dt>Нагрузка</dt><dd>{c.workload}</dd></div>}
           {c.openModules != null && <div><dt>Открыто сейчас</dt><dd>{c.openModules} из {c.modules.length} модулей</dd></div>}
+          {c.bundle && <div><dt>Комплект</dt><dd>{c.bundle.courses.length} {plural(c.bundle.courses.length, ['курс','курса','курсов'])} · {c.bundle.lessons} {plural(c.bundle.lessons, ['урок','урока','уроков'])}</dd></div>}
           {n > 0 && <div><dt>Программа</dt><dd>{c.modules.length} {plural(c.modules.length, ['модуль','модуля','модулей'])} · {n} {plural(n, ['урок','урока','уроков'])}</dd></div>}
           {practice.length > 0 && <div><dt>Практика</dt><dd>{practice.length} {plural(practice.length, ['занятие','занятия','занятий'])}{c.hasFinalProject ? ' + проект' : ''}</dd></div>}
         </dl>
@@ -104,6 +105,21 @@ const ld: Record<string, unknown>[] = [
         <section class="block" aria-labelledby="skills">
           <h2 class="h2 bh" id="skills">Чему вы научитесь</h2>
           <ul class="checklist two">{c.skills.map((s) => <li>{s}</li>)}</ul>
+        </section>
+      )}
+
+      {c.bundle && (
+        <section class="block" id="program" aria-labelledby="bundle-title">
+          <h2 class="h2 bh" id="bundle-title">Что входит в комплект</h2>
+          <p class="muted sub">Начните с вводного урока «Как начать учиться» на Stepik.</p>
+          <ul class="modules">
+            {c.bundle.courses.map(part => (
+              <li class="card card--pad">
+                <a href={`https://stepik.org/course/${part.id}/promo`} target="_blank" rel="noopener">{part.title} <Icon name="external" /></a>
+                <p class="muted">{part.lessons} {plural(part.lessons, ['урок','урока','уроков'])}</p>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 
