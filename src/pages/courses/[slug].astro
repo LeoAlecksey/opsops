@@ -116,7 +116,7 @@ const ld: Record<string, unknown>[] = [
             {c.bundle.courses.map(part => (
               <li class="card card--pad">
                 <a href={`https://stepik.org/course/${part.id}/promo`} target="_blank" rel="noopener">{part.title} <Icon name="external" /></a>
-                <p class="muted">{part.lessons} {plural(part.lessons, ['урок','урока','уроков'])}</p>
+                <p class="muted">{part.lessons} {plural(part.lessons, ['урок','урока','уроков'])} · Отдельно — {part.price}</p>
               </li>
             ))}
           </ul>
