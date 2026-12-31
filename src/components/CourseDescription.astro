@@ -1,0 +1,23 @@
+---
+interface Props { paragraphs: string[] }
+const { paragraphs } = Astro.props;
+const link = /\[([^\]]+)\]\((https:\/\/(?:stepik\.org|t\.me|leoalecksey\.github\.io)\/[^)\s]+)\)/g;
+---
+<div class="description">
+  {paragraphs.map(line => {
+    const heading = line.startsWith('### ');
+    const bullet = line.startsWith('- ');
+    const Tag = heading ? 'h3' : 'p';
+    const parts = line.replace(/^(### |- )/, '').split(link);
+    return <Tag class:list={{ bullet }}>{parts.map((part, i) =>
+      i % 3 === 0 ? part : i % 3 === 1 ? <a href={parts[i + 1]}>{part}</a> : null
+    )}</Tag>;
+  })}
+</div>
+<style>
+  .description { display: grid; gap: 14px; color: var(--text-2); font-size: 17px; max-width: 72ch; overflow-wrap: anywhere; }
+  h3 { margin-top: 12px; color: var(--text); font-size: 1.15em; }
+  .bullet { padding-left: 1.2em; position: relative; }
+  .bullet::before { content: '•'; color: var(--teal); position: absolute; left: 0; }
+  a { text-decoration: underline; text-underline-offset: 3px; }
+</style>

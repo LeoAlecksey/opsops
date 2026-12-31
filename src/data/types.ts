@@ -47,7 +47,7 @@ export interface Course {
   technologies: string[];
   /** Number of modules currently available to learners on Stepik */
   openModules?: number;
-  bundle?: { lessons: number; courses: { id: number; title: string; price: string; lessons: number }[] };
+  bundle?: { lessons: number; courses: { id: number; title: string; price: string; lessons: number; summary: string; description: string[]; modules: CourseModule[] }[] };
   modules: CourseModule[];
   hasFinalProject: boolean;
   /** Обложка генерируется из глифа и акцента */

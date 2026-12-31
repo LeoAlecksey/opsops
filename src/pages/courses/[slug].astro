@@ -1,4 +1,5 @@
 ---
+import CourseDescription from "../../components/CourseDescription.astro";
 import Base from '../../layouts/Base.astro';
 import CourseCover from '../../components/CourseCover.astro';
 import CourseCard from '../../components/CourseCard.astro';
@@ -58,7 +59,6 @@ const ld: Record<string, unknown>[] = [
           <span class="tag">Уровень: {LEVEL_LABEL[c.level]}</span>
         </div>
         <h1 class="h1 c-title">{c.title}</h1>
-        <p class="c-headline">{c.headline}</p>
         <p class="lead">{c.summary}</p>
         <PromoBadge course={c} />
         <div class="c-cta">
@@ -81,8 +81,8 @@ const ld: Record<string, unknown>[] = [
           {c.workload && <div><dt>Нагрузка</dt><dd>{c.workload}</dd></div>}
           {c.openModules != null && <div><dt>Открыто сейчас</dt><dd>{c.openModules} из {c.modules.length} модулей</dd></div>}
           {c.bundle && <div><dt>Комплект</dt><dd>{c.bundle.courses.length} {plural(c.bundle.courses.length, ['курс','курса','курсов'])} · {c.bundle.lessons} {plural(c.bundle.lessons, ['урок','урока','уроков'])}</dd></div>}
-          {n > 0 && <div><dt>Программа</dt><dd>{c.modules.length} {plural(c.modules.length, ['модуль','модуля','модулей'])} · {n} {plural(n, ['урок','урока','уроков'])}</dd></div>}
-          {practice.length > 0 && <div><dt>Практика</dt><dd>{practice.length} {plural(practice.length, ['занятие','занятия','занятий'])}{c.hasFinalProject ? ' + проект' : ''}</dd></div>}
+          {!c.bundle && n > 0 && <div><dt>Программа</dt><dd>{c.modules.length} {plural(c.modules.length, ['модуль','модуля','модулей'])} · {n} {plural(n, ['урок','урока','уроков'])}</dd></div>}
+          {practice.length > 0 && <div><dt>Практика</dt><dd>{practice.length} {plural(practice.length, ['занятие','занятия','занятий'])}</dd></div>}
         </dl>
         {c.price && <p class="note muted">Цена сверена со Stepik {formatDateRu(c.priceCheckedAt ?? SITE.dataCheckedAt)}</p>}
       </div>
@@ -93,7 +93,7 @@ const ld: Record<string, unknown>[] = [
     <div class="c-main">
       <section class="block" aria-labelledby="about">
         <h2 class="h2 bh" id="about">О курсе</h2>
-        <div class="prose">{c.description.map((p) => <p>{p}</p>)}</div>
+        <CourseDescription paragraphs={c.description} />
       </section>
 
       <section class="block" aria-labelledby="audience">
@@ -111,22 +111,33 @@ const ld: Record<string, unknown>[] = [
       {c.bundle && (
         <section class="block" id="program" aria-labelledby="bundle-title">
           <h2 class="h2 bh" id="bundle-title">Что входит в комплект</h2>
-          <p class="muted sub">Начните с вводного урока «Как начать учиться» на Stepik.</p>
+          <p class="muted sub">{c.modules[0].title} · Вводный урок «{c.modules[0].lessons[0]}»</p>
           <ul class="modules">
             {c.bundle.courses.map(part => (
               <li class="card card--pad">
                 <a href={`https://stepik.org/course/${part.id}/promo`} target="_blank" rel="noopener">{part.title} <Icon name="external" /></a>
                 <p class="muted">{part.lessons} {plural(part.lessons, ['урок','урока','уроков'])} · Отдельно — {part.price}</p>
+                <p class="part-summary">{part.summary}</p>
+                <details class="part">
+                  <summary>Программа и описание</summary>
+                  {part.modules.map(module => (
+                    <div class="part-module">
+                      <h3>{module.title}</h3>
+                      <ol>{module.lessons.map(lesson => <li>{lesson}</li>)}</ol>
+                    </div>
+                  ))}
+                  <CourseDescription paragraphs={part.description} />
+                </details>
               </li>
             ))}
           </ul>
         </section>
       )}
 
-      {c.modules.length > 0 && (
-        <section class="block" aria-labelledby="program" id="program">
-          <h2 class="h2 bh">Программа</h2>
-          <p class="muted sub">Структура курса на Stepik: {c.modules.length} {plural(c.modules.length, ['модуль','модуля','модулей'])}{c.hasFinalProject ? ' и финальный проект' : ''}.{c.openModules != null ? ` Сейчас открыты первые ${c.openModules} модуля.` : ''}</p>
+      {!c.bundle && c.modules.length > 0 && (
+        <section class="block" aria-labelledby="program-title" id="program">
+          <h2 id="program-title" class="h2 bh">Программа</h2>
+          <p class="muted sub">Структура курса на Stepik: {c.modules.length} {plural(c.modules.length, ['модуль','модуля','модулей'])}{c.hasFinalProject ? ', включая финальный проект' : ''}.{c.openModules != null ? ` Сейчас открыты первые ${c.openModules} модуля.` : ''}</p>
           <ol class="modules">
             {c.modules.map((m, i) => {
               const lessons = contentLessons(m);
@@ -151,11 +162,7 @@ const ld: Record<string, unknown>[] = [
                 </li>
               );
             })}
-            {c.hasFinalProject && (
-              <li class="final">
-                <div class="final-in"><span class="mn mono"><Icon name="flag" size={16} /></span><span class="mt">Финальный проект курса</span></div>
-              </li>
-            )}
+
           </ol>
         </section>
       )}
@@ -245,7 +252,6 @@ const ld: Record<string, unknown>[] = [
   .c-hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
   .c-hero-text { display: grid; gap: 18px; }
   .c-title { font-size: clamp(30px, 4.2vw, 50px); }
-  .c-headline { font-size: clamp(18px, 1.8vw, 21px); font-weight: 560; color: var(--teal); line-height: 1.4; }
   .c-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
   .c-hero-side { display: grid; gap: 14px; }
   .facts { margin: 0; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
@@ -260,7 +266,13 @@ const ld: Record<string, unknown>[] = [
   .block { display: grid; gap: 18px; }
   .bh { font-size: clamp(24px, 2.6vw, 32px); }
   .sub { margin-top: -6px; }
-  .prose { display: grid; gap: 14px; color: var(--text-2); font-size: 17px; max-width: 72ch; }
+  .part-summary { margin: 12px 0; color: var(--text-2); }
+  .modules .part > summary { display: block; color: var(--teal); }
+  .modules .part > summary::before { content: '+ '; }
+  .modules .part[open] > summary::before { content: '− '; }
+  .part[open] { padding: 0 18px 18px; }
+  .part-module { margin-bottom: 18px; }
+  .part-module ol { padding-left: 1.6em; color: var(--text-2); }
   .text-2 { color: var(--text-2); }
   .checklist.two { grid-template-columns: 1fr 1fr; column-gap: 28px; row-gap: 14px; }
   @media (max-width: 720px) { .checklist.two { grid-template-columns: 1fr; } }
@@ -279,7 +291,6 @@ const ld: Record<string, unknown>[] = [
   .lk { font-size: 11px; color: var(--muted); padding-top: 3px; }
   .lessons li.pr .lk { color: var(--green); }
   .lessons li.qz .lk { color: var(--blue); }
-  .final .final-in { display: grid; grid-template-columns: 36px 1fr; gap: 14px; align-items: center; padding: 16px 18px; border-radius: 12px; border: 1px dashed rgb(45 212 191 / 0.4); background: var(--teal-dim); }
   @media (max-width: 560px) { .modules summary { grid-template-columns: 28px 1fr; } .mc { grid-column: 2; } .lessons { padding-left: 18px; } .lessons li { grid-template-columns: 1fr; gap: 0; } }
 
   .prac { display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; color: var(--text-2); }
