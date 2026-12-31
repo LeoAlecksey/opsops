@@ -12,4 +12,6 @@ export const courseEn: Record<string, { title: string; summary: string }> = {
   'gitlab-ci-troubleshooting': { title: 'Troubleshooting GitLab CI', summary: 'Diagnose runners, containers, artifacts, and broken pipelines.' },
   'ansible-production': { title: 'Ansible in Production', summary: 'Build reliable roles and collections and work through real automation failures.' },
   'ai-devops': { title: 'AI for DevOps Operations', summary: 'Explore local models and agents for infrastructure tasks with practical safeguards.' },
+  'linux-bash': { title: 'Linux for Beginners: Command Line and Bash Automation', summary: 'Learn to navigate Ubuntu, manage permissions and processes, and use SSH. Build a Bash tool that distinguishes a missing log file from an empty one.' },
+  'openclaw-pro': { title: 'OpenClaw PRO: AI Agents in Kubernetes', summary: 'Deploy two agents with separate permissions in K3s, trace tasks through logs and queues, and restore data after a failure.' },
 };

@@ -17,7 +17,7 @@ export const getCourse = (slug: string) => courses.find((c) => c.slug === slug);
 export const stepikUrl = (c: Course) =>
   c.status === 'open' && c.stepikId ? (c.stepikLink ?? `https://stepik.org/course/${c.stepikId}/promo`) : null;
 
-const PRACTICE_RE = /^(Практика|Итоговый практикум|Лаба|Финальный проект)/;
+const PRACTICE_RE = /^(Практика|Итоговый практикум|Лаба|Работа [0-9]+\.|Финальный проект)/;
 const TEST_RE = /^(Квиз|Контрольная точка)/;
 export const lessonKind = (title: string): 'practice' | 'quiz' | 'lesson' =>
   PRACTICE_RE.test(title) ? 'practice' : TEST_RE.test(title) ? 'quiz' : 'lesson';
